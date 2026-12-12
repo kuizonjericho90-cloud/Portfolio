@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="The portfolio of Jericho Kuizon — projects, skills, and ways to get in touch.">
+  <title>Jericho Kuizon | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="theme.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101c2c;
+      --blue: #243b53;
+      --steel: #527c9d;
+      --arctic: #b8d5e8;
+      --snow: #f2f7fa;
+      --white: #fff;
+      --ink-muted: #63778a;
+      --line: #dce7ee;
+      --surface: #eaf2f7;
+      --shadow: 0 18px 48px rgba(16, 28, 44, .1);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--snow); color: var(--navy); font-family: "DM Sans", sans-serif; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; }
+    .shell { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgba(220,231,238,.8); background: rgba(242,247,250,.9); backdrop-filter: blur(16px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 800 17px Manrope, sans-serif; letter-spacing: -.5px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; color: var(--snow); background: var(--navy); font-size: 15px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--blue); font-size: 13px; font-weight: 600; }
+    .nav-links a:hover, .footer a:hover { color: var(--steel); }
+    .menu-button { display: none; border: 0; background: transparent; color: var(--navy); font-size: 22px; }
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; min-height: 565px; padding: 58px 0 72px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--steel); font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+    .eyebrow:before { content: ""; height: 1px; width: 26px; background: var(--steel); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; }
+    .hero h1 { margin: 18px 0 15px; font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -4px; }
+    .hero h1 span { color: var(--steel); }
+    .hero-intro { max-width: 550px; color: var(--ink-muted); font-size: 16px; line-height: 1.8; }
+    .hero-meta { margin: 22px 0 28px; display: flex; flex-wrap: wrap; gap: 9px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; background: rgba(255,255,255,.62); color: var(--blue); font-size: 12px; font-weight: 600; }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: 11px; background: var(--navy); color: var(--snow); font-size: 13px; font-weight: 700; transition: transform .18s, background .18s; }
+    .button:hover { transform: translateY(-2px); background: var(--blue); }
+    .button.secondary { border-color: var(--line); background: var(--white); color: var(--blue); }
+    .button.small { min-height: 35px; padding: 0 12px; font-size: 12px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .portrait-wrap { position: relative; justify-self: end; width: min(100%, 390px); }
+    .portrait-wrap:before { content: ""; position: absolute; inset: 20px -20px -20px 20px; border: 1px solid #a9c5d8; border-radius: 28px; }
+    .portrait { position: relative; display: block; width: 100%; aspect-ratio: .88; object-fit: cover; object-position: center 26%; border-radius: 27px; background: var(--arctic); box-shadow: var(--shadow); }
+    .portrait-note { position: absolute; z-index: 1; bottom: 20px; left: -24px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); box-shadow: var(--shadow); font-size: 12px; font-weight: 700; }
+    .section { padding: 78px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-heading h2 { margin: 10px 0 0; font-size: clamp(28px, 4vw, 38px); letter-spacing: -1.5px; }
+    .section-heading p { max-width: 460px; margin-bottom: 2px; color: var(--ink-muted); font-size: 14px; line-height: 1.7; }
+    .projects-section { background: var(--navy); color: var(--snow); }
+    .projects-section .eyebrow { color: var(--arctic); }
+    .projects-section .eyebrow:before { background: var(--arctic); }
+    .projects-section .section-heading p { color: #b2c1ce; }
+    .project-tools { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; }
+    .field, .select, .textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; outline: none; padding: 12px 13px; background: var(--white); color: var(--navy); font-size: 13px; transition: border .16s, box-shadow .16s; }
+    .field:focus, .select:focus, .textarea:focus { border-color: var(--steel); box-shadow: 0 0 0 3px rgba(82,124,157,.14); }
+    .search { max-width: 370px; }
+    .category-filters { display: flex; gap: 8px; overflow-x: auto; padding: 1px 0 14px; scrollbar-width: thin; }
+    .filter-chip { flex: 0 0 auto; border: 1px solid #34495d; border-radius: 999px; padding: 8px 13px; background: transparent; color: #c1cfda; font-size: 12px; }
+    .filter-chip.active, .filter-chip:hover { border-color: var(--arctic); background: var(--arctic); color: var(--navy); }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .project-card { overflow: hidden; border: 1px solid #314356; border-radius: 16px; background: #192b3e; }
+    .project-image { display: block; width: 100%; height: 190px; object-fit: cover; background: linear-gradient(140deg, #27445d, #527c9d); }
+    .project-placeholder { height: 190px; display: grid; place-items: center; color: #b8d5e8; font: 700 42px Manrope,sans-serif; background: radial-gradient(circle at 75% 20%, #527c9d, transparent 40%), linear-gradient(140deg, #243b53, #101c2c); }
+    .project-content { padding: 17px; }
+    .project-category { color: var(--arctic); font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .project-content h3 { margin: 8px 0; font-size: 17px; letter-spacing: -.4px; }
+    .project-content p { min-height: 42px; margin-bottom: 13px; color: #b2c1ce; font-size: 12px; line-height: 1.7; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .project-actions .button { min-height: 34px; padding: 0 11px; font-size: 11px; }
+    .project-actions .button.secondary { border-color: #41566b; background: transparent; color: var(--snow); }
+    .empty-state { grid-column: 1/-1; padding: 45px 20px; border: 1px dashed #51677a; border-radius: 16px; color: #c1cfda; text-align: center; font-size: 14px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: start; }
+    .about-copy { color: var(--ink-muted); font-size: 15px; line-height: 1.9; white-space: pre-line; }
+    .info-card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .info-card h3 { margin-bottom: 14px; font-size: 16px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { border-radius: 8px; padding: 8px 11px; background: var(--surface); color: var(--blue); font-size: 12px; font-weight: 600; }
+    .contact-section { background: #e4eef5; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-card { min-width: 220px; padding: 16px 18px; border: 1px solid #d3e1eb; border-radius: 13px; background: rgba(255,255,255,.68); }
+    .contact-card small { display: block; margin-bottom: 6px; color: var(--ink-muted); font-size: 10px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; }
+    .contact-card a { color: var(--blue); font-size: 13px; font-weight: 700; }
+    .footer { padding: 24px 0; background: var(--navy); color: #b2c1ce; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .toast { position: fixed; z-index: 80; right: 22px; bottom: 22px; max-width: min(390px, calc(100% - 44px)); padding: 13px 17px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); box-shadow: var(--shadow); color: var(--navy); font-size: 13px; }
+    .toast.error { border-color: #d79696; color: #8b2727; }
+    .modal-backdrop { position: fixed; z-index: 70; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(8,19,32,.72); }
+    .modal { position: relative; width: min(800px, 100%); max-height: 88vh; overflow: auto; border-radius: 18px; background: var(--snow); }
+    .modal-close { position: sticky; z-index: 2; top: 10px; float: right; margin: 10px 10px -52px 0; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--navy); font-size: 19px; }
+    .modal-body { padding: 24px; }
+    .modal-body h2 { margin: 0 0 10px; font-size: 25px; }
+    .modal-body p { color: var(--ink-muted); font-size: 14px; line-height: 1.8; white-space: pre-line; }
+    .modal-media { max-height: 430px; width: 100%; object-fit: contain; background: var(--navy); }
+    .admin-page { min-height: 100vh; background: #eaf1f6; }
+    .admin-topbar { height: 72px; display: flex; justify-content: space-between; align-items: center; padding: 0 max(22px, calc((100% - 1200px)/2)); border-bottom: 1px solid var(--line); background: var(--white); }
+    .admin-main { width: min(1200px, calc(100% - 40px)); margin: 36px auto; }
+    .login-wrap { min-height: calc(100vh - 72px); display: grid; place-items: center; padding: 24px; }
+    .login-card { width: min(430px, 100%); padding: 34px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: var(--shadow); }
+    .login-card h1 { margin: 13px 0 8px; font-size: 29px; letter-spacing: -1px; }
+    .muted { color: var(--ink-muted); font-size: 13px; line-height: 1.7; }
+    .form-stack { display: grid; gap: 14px; margin-top: 22px; }
+    .form-stack label, .form-grid label { display: grid; gap: 7px; color: var(--blue); font-size: 12px; font-weight: 700; }
+    .form-stack .button { width: 100%; margin-top: 4px; }
+    .config-notice { margin-top: 17px; padding: 12px; border-radius: 10px; background: #fff4dc; color: #765514; font-size: 12px; line-height: 1.6; }
+    .admin-layout { display: grid; grid-template-columns: 220px 1fr; gap: 27px; align-items: start; }
+    .admin-sidebar { display: grid; gap: 6px; padding: 13px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); }
+    .admin-tab { border: 0; border-radius: 9px; padding: 11px 12px; background: transparent; color: var(--blue); text-align: left; font-size: 12px; font-weight: 700; }
+    .admin-tab:hover, .admin-tab.active { background: var(--navy); color: var(--snow); }
+    .admin-panel { min-width: 0; }
+    .admin-title { display: flex; justify-content: space-between; align-items: start; gap: 18px; margin: 0 0 20px; }
+    .admin-title h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -1px; }
+    .panel-card { margin-bottom: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--white); }
+    .panel-card h2 { margin: 0 0 15px; font-size: 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .form-grid .wide { grid-column: 1/-1; }
+    .textarea { min-height: 100px; resize: vertical; }
+    .admin-list { display: grid; gap: 9px; }
+    .admin-item { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 13px; border: 1px solid var(--line); border-radius: 11px; }
+    .admin-item strong { display: block; margin-bottom: 4px; font-size: 13px; }
+    .admin-item small { color: var(--ink-muted); font-size: 11px; }
+    .admin-item-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 6px; }
+    .status { display: inline-block; margin-left: 7px; border-radius: 999px; padding: 4px 8px; background: #e6f4ea; color: #267041; font-size: 10px; font-weight: 700; }
+    .status.draft { background: #fff0d6; color: #87600f; }
+    .progress { height: 6px; overflow: hidden; border-radius: 99px; background: var(--surface); }
+    .progress span { display: block; width: 0; height: 100%; background: var(--steel); transition: width .2s; }
+    .danger { color: #9c3434 !important; }
+    .hidden { display: none !important; }
+    @media (max-width: 820px) {
+      .hero { gap: 28px; min-height: 500px; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .admin-layout { grid-template-columns: 1fr; }
+      .admin-sidebar { display: flex; overflow-x: auto; }
+      .admin-tab { flex: 0 0 auto; }
+    }
+    @media (max-width: 600px) {
+      .shell { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 66px; }
+      .menu-button { display: block; }
+      .nav-links { position: absolute; top: 65px; left: 0; right: 0; display: none; padding: 15px 20px 20px; border-bottom: 1px solid var(--line); background: var(--snow); flex-wrap: wrap; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .hero { grid-template-columns: 1fr; padding: 50px 0 56px; gap: 40px; }
+      .hero h1 { letter-spacing: -2.5px; }
+      .portrait-wrap { justify-self: center; width: min(78%, 330px); }
+      .portrait-note { left: -13px; }
+      .section { padding: 57px 0; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-image, .project-placeholder { height: 210px; }
+      .about-grid { grid-template-columns: 1fr; gap: 20px; }
+      .footer-inner { flex-direction: column; }
+      .admin-main { width: calc(100% - 28px); margin: 22px auto; }
+      .admin-topbar { padding: 0 15px; }
+      .login-card { padding: 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .wide { grid-column: auto; }
+      .admin-item { align-items: flex-start; flex-direction: column; }
+      .admin-item-actions { justify-content: flex-start; }
+      .admin-title { flex-direction: column; }
+    }
+    .theme-toggle { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--blue); font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .18s, border-color .18s; }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--steel); }
+    .theme-icon { font-size: 16px; line-height: 1; }
+    .theme-toggle:focus-visible { outline: 3px solid #7ba9ca; outline-offset: 3px; }
+    html[data-theme="dark"] { color-scheme: dark; --navy: #eaf1f7; --blue: #d0dce7; --steel: #8db6d4; --snow: #0e1722; --white: #172331; --ink-muted: #a8b7c5; --line: #2b3b4c; --surface: #1c2c3b; --arctic: #9ec2dc; --shadow: 0 18px 48px rgba(0,0,0,.3); }
+    html[data-theme="dark"] body { background: var(--snow); color: var(--navy); }
+    html[data-theme="dark"] .site-header { border-color: var(--line); background: rgba(14,23,34,.94); }
+    html[data-theme="dark"] .pill { border-color: var(--line); background: rgba(23,35,49,.8); color: var(--blue); }
+    html[data-theme="dark"] .contact-section { background: #111d2a; }
+    html[data-theme="dark"] .contact-card { border-color: var(--line); background: rgba(23,35,49,.88); }
+    html[data-theme="dark"] .contact-card a { color: var(--blue); }
+    html[data-theme="dark"] .footer { background: #080f18; color: #aebdca; }
+    html[data-theme="dark"] .nav-links { color: #d0dce7; }
+    html[data-theme="dark"] .theme-toggle { border-color: #34475a; background: #1a2938; color: #e4edf4; }
+    @media (max-width: 390px) { .theme-toggle .theme-label { display: none; } .theme-toggle { width: 40px; padding: 0; } }
+    .home-feature { border-color: #314356; }
+    .media-note { grid-column: 1 / -1; padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); color: var(--navy); }
+    .media-note h3 { margin: 8px 0; font: 700 20px Manrope, sans-serif; }
+    .media-note p { color: var(--ink-muted); font-size: 14px; line-height: 1.7; }
+    .home-feature .project-placeholder { height: 170px; }
+    .home-feature .certificate-placeholder { background: radial-gradient(circle at 75% 20%, #527c9d, transparent 40%), linear-gradient(140deg, #243b53, #101c2c); }
+    .home-feature .project-content p { min-height: 44px; }
+    .field:focus-visible, .filter-chip:focus-visible, .button:focus-visible, .menu-button:focus-visible { outline: 3px solid #7ba9ca; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script type="module">
+    // Set these to the Supabase project's public URL and anon/publishable key.
+    // Never put a service-role key or other secret in this file.
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+    const OWNER_EMAIL = "kuizonjericho90@gmail.com";
+    const CONTACT_EMAIL = "kuizonjericho90@gmail.com";
+    const CONTACT_PHONE = "09929901469";
+    let createClient = null;
+    if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+      ({ createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm"));
+    }
+    const BUCKET = "portfolio-media";
+    const MAX_FILE_BYTES = 50 * 1024 * 1024;
+    const SUBJECTS = [
+      "Routing Basics", "Graphic Design", "Web Development",
+      "Object-Oriented Programming", "Database Management Systems", "Other Projects"
+    ];
+    const app = document.querySelector("#app");
+    const supabase = SUPABASE_URL && SUPABASE_ANON_KEY
+      ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+    const state = {
+      session: null, view: "projects", adminSection: "projects", categories: [],
+      projects: [], media: [], profile: null, filter: "All Projects", query: "",
+      editingProject: null, editingMedia: null, mediaUrls: {}
+    };
+
+    const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+    const slug = value => String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const notify = (message, error = false) => {
+      const root = document.querySelector("#toast-root");
+      root.innerHTML = `<div class="toast${error ? " error" : ""}" role="status">${escapeHtml(message)}</div>`;
+      window.setTimeout(() => { root.innerHTML = ""; }, 4200);
+    };
+    const configWarning = () => !supabase
+      ? `<div class="config-notice">Connect a Supabase project to enable live content, secure owner login, and cloud uploads. Setup is described in <code>supabase/schema.sql</code>.</div>`
+      : "";
+    const getError = error => error?.message || "Something went wrong. Please try again.";
+    const signedUrl = async (path, download = false) => {
+      if (!path || !supabase) return "";
+      const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 3600, download ? { download } : undefined);
+      if (error) throw error;
+      return data.signedUrl;
+    };
+    const externalUrl = value => {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+      } catch {
+        return "";
+      }
+    };
+    const loadPublic = async () => {
+      if (!supabase) return;
+      const [categories, projects, media, profile] = await Promise.all([
+        supabase.from("subjects").select("id,name,slug,description").order("sort_order"),
+        supabase.from("projects").select("id,title,description,subject_id,published,created_at").eq("published", true).order("created_at", { ascending: false }),
+        supabase.from("media").select("id,title,description,subject_id,project_id,media_type,object_path,thumbnail_path,original_name,published").eq("published", true),
+        supabase.from("portfolio_profile").select("*").eq("id", 1).maybeSingle()
+      ]);
+      for (const result of [categories, projects, media, profile]) if (result.error) throw result.error;
+      state.categories = categories.data || [];
+      state.projects = projects.data || [];
+      state.media = media.data || [];
+      state.profile = profile.data || null;
+      state.mediaUrls = {};
+      await Promise.all(state.media.map(async item => {
+        state.mediaUrls[item.id] = await signedUrl(item.thumbnail_path || item.object_path);
+      }));
+      await Promise.all(state.projects.map(async project => {
+        const image = state.media.find(item => item.project_id === project.id && item.media_type === "image")
+          || state.media.find(item => item.project_id === project.id && item.thumbnail_path);
+        project.preview_url = image ? await signedUrl(image.thumbnail_path || image.object_path) : "";
+      }));
+    };
+    const categoryName = id => state.categories.find(item => item.id === id)?.name || "Other Projects";
+
+    function publicPage() {
+      const profile = state.profile || {};
+      const skills = Array.isArray(profile.skills) ? profile.skills : [];
+      const socials = profile.social_links && typeof profile.social_links === "object" ? profile.social_links : {};
+      const visibleProjects = state.projects.filter(project => {
+        const matchesFilter = state.filter === "All Projects" || categoryName(project.subject_id) === state.filter;
+        const text = `${project.title} ${project.description} ${categoryName(project.subject_id)}`.toLowerCase();
+        return matchesFilter && text.includes(state.query.toLowerCase());
+      });
+      const visibleMedia = state.media.filter(item => {
+        const matchesFilter = state.filter === "All Projects" || categoryName(item.subject_id) === state.filter;
+        const text = `${item.title} ${item.description} ${item.original_name} ${categoryName(item.subject_id)}`.toLowerCase();
+        return matchesFilter && text.includes(state.query.toLowerCase());
+      });
+      app.innerHTML = `
+        <header class="site-header"><div class="shell nav">
+          <a class="brand" href="index.html"><span class="brand-mark">JK</span> Jericho Kuizon</a>
+          <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links" data-action="menu">☰</button>
+          <nav class="nav-links" id="nav-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span></button>
+        </div></header>
+        <main>
+          <section class="shell hero" id="home">
+            <div><span class="eyebrow">Portfolio · ${escapeHtml(profile.location || "Information Technology")}</span>
+              <h1>Hello, I'm<br><span>${escapeHtml(profile.name || "Jericho Kuizon")}</span></h1>
+              <p class="hero-intro">${escapeHtml(profile.tagline || "An aspiring IT professional passionate about technology, thoughtful design, and building useful digital experiences.")}</p>
+              <div class="hero-meta"><span class="pill">${escapeHtml(profile.education || "BS Information Technology")}</span><span class="pill">${escapeHtml(profile.year_level || "Student · SLSU Bontoc")}</span></div>
+              <div class="hero-actions"><a class="button" href="projects.html">Explore my projects <span aria-hidden="true">→</span></a><a class="button secondary" href="about.html#certificates">View certificates</a></div>
+            </div>
+            <div class="portrait-wrap"><img class="portrait" src="64bfd468-e9b7-439c-90c2-b4de8a7021fc.jpg" alt="Portrait of Jericho Kuizon"><div class="portrait-note">Dream. Learn. Create.</div></div>
+          </section>
+          <section class="section" id="gallery"><div class="shell">
+            <div class="section-heading"><div><span class="eyebrow">Published collection</span><h2>Photos, videos & files</h2></div><p>Browse media shared from my academic work.</p></div>
+            <div class="project-grid">${visibleMedia.length ? visibleMedia.map(item => `<article class="project-card" style="background:var(--white);border-color:var(--line);color:var(--navy)">
+              ${item.media_type !== "document" && state.mediaUrls[item.id] ? `<img class="project-image" src="${escapeHtml(state.mediaUrls[item.id])}" alt="${escapeHtml(item.title)}">` : `<div class="project-placeholder">${item.media_type === "video" ? "▶" : "↧"}</div>`}
+              <div class="project-content"><span class="project-category" style="color:var(--steel)">${escapeHtml(categoryName(item.subject_id))} · ${escapeHtml(item.media_type)}</span><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description || item.original_name || "")}</p><div class="project-actions"><button class="button small" data-action="open-media" data-id="${escapeHtml(item.id)}">${item.media_type === "document" ? "Download file" : item.media_type === "video" ? "Watch video" : "View photo"}</button></div></div>
+            </article>`).join("") : !supabase && !state.query && state.filter === "All Projects" ? `<div class="media-note"><h3>Browse the full collections</h3><p>The networking video series and certificates are available on their dedicated pages.</p><div class="hero-actions"><a class="button small" href="projects.html">Watch videos</a><a class="button small secondary" href="about.html#certificates">View certificates</a></div></div>` : `<div class="empty-state" style="color:var(--ink-muted);border-color:var(--line)">${state.query || state.filter !== "All Projects" ? "No published media matches your selection." : "Published photos, videos, and files will appear here."}</div>`}</div>
+          </div></section>
+          <section class="section" id="about"><div class="shell">
+            <div class="section-heading"><div><span class="eyebrow">A little about me</span><h2>Learning by doing.</h2></div></div>
+            <div class="about-grid"><p class="about-copy">${escapeHtml(profile.about_text || "I'm Jericho Kuizon, a BS Information Technology student at SLSU Bontoc. I enjoy learning new skills, exploring technology, and creating helpful solutions.")}</p>
+              <div class="info-card" id="skills"><h3>Skills & interests</h3><div class="skill-list">${skills.length ? skills.map(skill => `<span class="skill-tag">${escapeHtml(skill)}</span>`).join("") : `<span class="muted">Skills will be added soon.</span>`}</div></div></div>
+          </div></section>
+          <section class="section contact-section" id="contact"><div class="shell">
+            <div class="section-heading"><div><span class="eyebrow">Let's connect</span><h2>Contact me</h2></div><p>${escapeHtml(profile.contact_message || "Have a question or want to work together? Reach out through email or social media.")}</p></div>
+            <div class="contact-row"><div class="contact-card"><small>Email</small><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></div><div class="contact-card"><small>Phone</small><a href="tel:${CONTACT_PHONE}">${CONTACT_PHONE}</a></div>
+              ${Object.entries(socials).map(([name,url]) => [name, externalUrl(url)]).filter(([,url]) => url).map(([name,url]) => `<div class="contact-card"><small>${escapeHtml(name)}</small><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(String(url).replace(/^https?:\/\//, ""))} ↗</a></div>`).join("")}</div>
+          </div></section>
+        </main>
+        <footer class="footer"><div class="shell footer-inner"><span>© ${new Date().getFullYear()} Jericho Kuizon</span><span>Thoughtfully built with Arctic Blue & Midnight Navy</span></div></footer>`;
+    }
+
+    function adminHeader() {
+      return `<header class="admin-topbar"><a class="brand" href="#home"><span class="brand-mark">JK</span> Jericho Kuizon <span class="pill">Admin</span></a><button class="button secondary small" data-action="logout">Sign out</button></header>`;
+    }
+    function loginPage() {
+      app.innerHTML = `<div class="admin-page"><header class="admin-topbar"><a class="brand" href="#home"><span class="brand-mark">JK</span> Jericho Kuizon</a><a class="button secondary small" href="#home">← Public site</a></header>
+        <main class="login-wrap"><section class="login-card"><span class="eyebrow">Private workspace</span><h1>Owner sign in</h1><p class="muted">Sign in to manage your portfolio. Administrator accounts are provisioned privately; public registration is not available.</p>
+          <form id="login-form" class="form-stack"><label>Email address<input class="field" name="email" type="email" autocomplete="username" required></label><label>Password<input class="field" name="password" type="password" autocomplete="current-password" required></label><button class="button" type="submit">Sign in securely</button></form>
+          ${configWarning()}<p class="muted" style="margin:15px 0 0;font-size:11px">Authentication and access control are enforced by Supabase policies, not by this page alone.</p></section></main></div>`;
+    }
+    function dashboard() {
+      const sections = [["projects","Academic projects"],["media","Photos & videos"],["subjects","Subject categories"],["about","About me"],["skills","Skills"],["contact","Contact information"]];
+      const labels = { projects:"Academic projects", media:"Photos & videos", subjects:"Subject categories", about:"About me", skills:"Skills", contact:"Contact information" };
+      app.innerHTML = `<div class="admin-page">${adminHeader()}<main class="admin-main">
+        <div class="admin-title"><div><span class="eyebrow">Private workspace</span><h1>Portfolio dashboard</h1><p class="muted">Manage published content, projects, and your profile.</p></div></div>
+        <div class="admin-layout"><nav class="admin-sidebar" aria-label="Dashboard sections">${sections.map(([key,label]) => `<button class="admin-tab${state.adminSection === key ? " active" : ""}" data-section="${key}">${label}</button>`).join("")}</nav>
+          <section class="admin-panel"><div class="admin-title"><div><h1>${labels[state.adminSection]}</h1><p class="muted">Changes save directly to your private portfolio workspace.</p></div></div>${adminContent()}</section></div>
+        </main></div>`;
+    }
+    const selectOptions = selected => state.categories.map(item => `<option value="${escapeHtml(item.id)}"${item.id === selected ? " selected" : ""}>${escapeHtml(item.name)}</option>`).join("");
+    const checked = value => value ? " checked" : "";
+    function adminContent() {
+      const key = state.adminSection;
+      if (key === "projects") return `<div class="panel-card"><h2>${state.editingProject ? "Edit project" : "Add a project"}</h2>
+        <form id="project-form" class="form-grid"><input type="hidden" name="id" value="${escapeHtml(state.editingProject?.id || "")}">
+          <label>Project title<input class="field" name="title" required maxlength="120" value="${escapeHtml(state.editingProject?.title || "")}"></label>
+          <label>Subject<select class="select" name="subject_id" required>${selectOptions(state.editingProject?.subject_id)}</select></label>
+          <label class="wide">Description<textarea class="textarea" name="description" maxlength="3000">${escapeHtml(state.editingProject?.description || "")}</textarea></label>
+          <label class="wide">Project pictures, videos, or documents<input class="field" name="files" type="file" multiple accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.pdf,.docx,.pptx"></label>
+          <label class="wide"><span><input type="checkbox" name="published"${checked(state.editingProject?.published)}> Publish project and its attached files</span></label>
+          <div class="wide"><button class="button" type="submit">${state.editingProject ? "Save changes" : "Create project"}</button>${state.editingProject ? ` <button class="button secondary" type="button" data-action="cancel-project-edit">Cancel</button>` : ""}</div>
+          <div class="wide hidden" id="upload-progress"><div class="progress"><span></span></div><small class="muted">Uploading files…</small></div>
+        </form></div><div class="panel-card"><h2>Existing projects</h2><div class="admin-list">${state.projects.length ? state.projects.map(item => adminItem(item.title, `${categoryName(item.subject_id)} · ${item.description || ""}`, item.published, "project", item.id)).join("") : `<p class="muted">No projects yet.</p>`}</div></div>`;
+      if (key === "media") return `<div class="panel-card"><h2>Upload a photo, video, or document</h2><form id="media-form" class="form-grid">
+        <label>Title<input class="field" name="title" required maxlength="120"></label><label>Subject<select class="select" name="subject_id">${selectOptions("")}</select></label>
+        <label>Attach to project<select class="select" name="project_id"><option value="">Independent media</option>${state.projects.map(item => `<option value="${escapeHtml(item.id)}">${escapeHtml(item.title)}</option>`).join("")}</select></label>
+        <label>File<input class="field" name="file" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.webm,.pdf,.docx,.pptx" required></label>
+        <label>Thumbnail (optional, for videos)<input class="field" name="thumbnail" type="file" accept=".jpg,.jpeg,.png,.webp"></label>
+        <label class="wide">Description<textarea class="textarea" name="description" maxlength="2000"></textarea></label>
+        <label class="wide"><span><input type="checkbox" name="published"> Publish this media</span></label>
+        <div class="wide"><button class="button" type="submit">Upload media</button></div><div class="wide hidden" id="media-progress"><div class="progress"><span></span></div><small class="muted">Uploading…</small></div>
+        </form></div><div class="panel-card"><h2>Uploaded media</h2><div class="admin-list">${state.media.length ? state.media.map(item => adminItem(item.title, `${item.media_type} · ${item.original_name || ""}`, item.published, "media", item.id)).join("") : `<p class="muted">No media uploaded yet.</p>`}</div></div>`;
+      if (key === "subjects") return `<div class="panel-card"><h2>Add subject category</h2><form id="subject-form" class="form-grid"><label>Subject name<input class="field" name="name" required maxlength="80"></label><label>Description<input class="field" name="description" maxlength="180"></label><div><button class="button" type="submit">Add category</button></div></form></div>
+        <div class="panel-card"><h2>Categories</h2><div class="admin-list">${state.categories.map(item => adminItem(item.name, item.description || "Portfolio subject", true, "subject", item.id)).join("")}</div></div>`;
+      const profile = state.profile || {};
+      if (key === "about") return `<div class="panel-card"><h2>About me</h2><form id="profile-form" class="form-grid"><label>Display name<input class="field" name="name" maxlength="100" value="${escapeHtml(profile.name || "Jericho Kuizon")}"></label><label>Headline<input class="field" name="tagline" maxlength="180" value="${escapeHtml(profile.tagline || "")}"></label><label>Education<input class="field" name="education" maxlength="120" value="${escapeHtml(profile.education || "")}"></label><label>Year / school<input class="field" name="year_level" maxlength="120" value="${escapeHtml(profile.year_level || "")}"></label><label>Location<input class="field" name="location" maxlength="120" value="${escapeHtml(profile.location || "")}"></label><label class="wide">About description<textarea class="textarea" name="about_text" maxlength="3000">${escapeHtml(profile.about_text || "")}</textarea></label><div class="wide"><button class="button" type="submit">Save about information</button></div></form></div>`;
+      if (key === "skills") {
+        const skills = Array.isArray(profile.skills) ? profile.skills.join(", ") : "";
+        return `<div class="panel-card"><h2>Skills</h2><form id="skills-form" class="form-grid"><label class="wide">Skills, separated by commas<textarea class="textarea" name="skills" maxlength="1500" placeholder="HTML, CSS, JavaScript">${escapeHtml(skills)}</textarea></label><div class="wide"><button class="button" type="submit">Save skills</button></div></form></div>`;
+      }
+      const socials = profile.social_links && typeof profile.social_links === "object" ? profile.social_links : {};
+      return `<div class="panel-card"><h2>Contact information</h2><form id="contact-form" class="form-grid"><label>Email address<input class="field" name="contact_email" type="email" maxlength="180" value="${escapeHtml(profile.contact_email || "")}"></label><label>Contact message<input class="field" name="contact_message" maxlength="220" value="${escapeHtml(profile.contact_message || "")}"></label><label>Facebook URL<input class="field" name="Facebook" type="url" value="${escapeHtml(socials.Facebook || "")}"></label><label>GitHub URL<input class="field" name="GitHub" type="url" value="${escapeHtml(socials.GitHub || "")}"></label><label>LinkedIn URL<input class="field" name="LinkedIn" type="url" value="${escapeHtml(socials.LinkedIn || "")}"></label><label>Other social URL<input class="field" name="Website" type="url" value="${escapeHtml(socials.Website || "")}"></label><div class="wide"><button class="button" type="submit">Save contact details</button></div></form></div>`;
+    }
+    function adminItem(title, detail, published, type, id) {
+      const status = type === "subject" ? "" : `<span class="status${published ? "" : " draft"}">${published ? "Published" : "Draft"}</span>`;
+      return `<div class="admin-item"><div><strong>${escapeHtml(title)}${status}</strong><small>${escapeHtml(detail)}</small></div><div class="admin-item-actions">${type !== "subject" ? `<button class="button secondary small" data-action="edit-${type}" data-id="${escapeHtml(id)}">Edit</button><button class="button secondary small" data-action="toggle-${type}" data-id="${escapeHtml(id)}">${published ? "Unpublish" : "Publish"}</button>` : `<button class="button secondary small" data-action="edit-subject" data-id="${escapeHtml(id)}">Edit</button>`}<button class="button secondary small danger" data-action="delete-${type}" data-id="${escapeHtml(id)}">Delete</button></div></div>`;
+    }
+    async function refreshAdmin() {
+      if (!supabase || !state.session) return;
+      const [categories, projects, media, profile] = await Promise.all([
+        supabase.from("subjects").select("*").order("sort_order"),
+        supabase.from("projects").select("*").order("created_at", { ascending: false }),
+        supabase.from("media").select("*").order("created_at", { ascending: false }),
+        supabase.from("portfolio_profile").select("*").eq("id", 1).maybeSingle()
+      ]);
+      for (const result of [categories, projects, media, profile]) if (result.error) throw result.error;
+      state.categories = categories.data || [];
+      state.projects = projects.data || [];
+      state.media = media.data || [];
+      state.profile = profile.data || null;
+      dashboard();
+    }
+    const validateFile = file => {
+      const extension = file.name.split(".").pop().toLowerCase();
+      const allowed = ["jpg","jpeg","png","webp","mp4","webm","pdf","docx","pptx"];
+      if (!allowed.includes(extension)) throw new Error("Unsupported file type. Use JPG, PNG, WEBP, MP4, WEBM, PDF, DOCX, or PPTX.");
+      if (file.size > MAX_FILE_BYTES) throw new Error("File is too large. The maximum upload size is 50 MB.");
+      if (!file.size) throw new Error("The selected file is empty.");
+      return { extension, media_type: ["jpg","jpeg","png","webp"].includes(extension) ? "image" : ["mp4","webm"].includes(extension) ? "video" : "document" };
+    };
+    const contentType = extension => ({
+      jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", webp:"image/webp",
+      mp4:"video/mp4", webm:"video/webm", pdf:"application/pdf",
+      docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    })[extension];
+    const uploadRawFile = async (file, path, onProgress) => {
+      const { extension } = validateFile(file);
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const accessToken = sessionData.session?.access_token;
+      if (!accessToken) throw new Error("Your session expired. Please sign in again.");
+      const uploadUrl = `${SUPABASE_URL.replace(/\/$/, "")}/storage/v1/object/${BUCKET}/${encodeURIComponent(path)}`;
+      await new Promise((resolve, reject) => {
+        const request = new XMLHttpRequest();
+        request.open("POST", uploadUrl);
+        request.setRequestHeader("Authorization", `Bearer ${accessToken}`);
+        request.setRequestHeader("apikey", SUPABASE_ANON_KEY);
+        request.setRequestHeader("Content-Type", contentType(extension));
+        request.setRequestHeader("x-upsert", "false");
+        request.upload.onprogress = event => {
+          if (event.lengthComputable) onProgress?.(Math.round(event.loaded / event.total * 100));
+        };
+        request.onerror = () => reject(new Error("Network error while uploading the file."));
+        request.onload = () => {
+          if (request.status >= 200 && request.status < 300) resolve();
+          else {
+            let message = `Storage upload failed (${request.status}).`;
+            try { message = JSON.parse(request.responseText).message || message; } catch {}
+            reject(new Error(message));
+          }
+        };
+        request.send(file);
+      });
+    };
+    const uploadFile = async (file, projectId, title, description, subjectId, published, onProgress, thumbnail = null) => {
+      const info = validateFile(file);
+      const path = `${crypto.randomUUID()}.${info.extension}`;
+      const thumbnailPath = thumbnail ? `${crypto.randomUUID()}.${validateFile(thumbnail).extension}` : null;
+      if (thumbnail && validateFile(thumbnail).media_type !== "image") throw new Error("A video thumbnail must be an image.");
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const accessToken = sessionData.session?.access_token;
+      if (!accessToken) throw new Error("Your session expired. Please sign in again.");
+      try {
+        await uploadRawFile(file, path, percent => onProgress?.(thumbnail ? Math.round(percent * .7) : Math.round(percent * .85)));
+        if (thumbnail && thumbnailPath) {
+          await uploadRawFile(thumbnail, thumbnailPath, percent => onProgress?.(Math.round(70 + percent * .15)));
+        }
+        onProgress?.(90);
+        const response = await fetch(`${SUPABASE_URL.replace(/\/$/, "")}/functions/v1/upload-media`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}`, "apikey": SUPABASE_ANON_KEY },
+          body: JSON.stringify({
+            object_path: path, title, description, subject_id: subjectId || null,
+            project_id: projectId || null, published: Boolean(published), original_name: file.name,
+            thumbnail_path: thumbnailPath
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || `Server file validation failed (${response.status}).`);
+        onProgress?.(100);
+      } catch (error) {
+        const cleanupPaths = [path, thumbnailPath].filter(Boolean);
+        const { error: cleanupError } = await supabase.storage.from(BUCKET).remove(cleanupPaths);
+        if (cleanupError) throw new Error(`${getError(error)} Uploaded file cleanup failed: ${cleanupError.message}`);
+        throw error;
+      }
+    };
+
+    async function handleSubmit(event) {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      const data = new FormData(form);
+      if (form.id === "login-form") {
+        event.preventDefault();
+        if (!supabase) return notify("Connect Supabase before signing in.", true);
+        const { error } = await supabase.auth.signInWithPassword({ email: data.get("email"), password: data.get("password") });
+        if (error) return notify(getError(error), true);
+        state.session = (await supabase.auth.getSession()).data.session;
+        if (state.session && state.session.user?.email?.toLowerCase() !== OWNER_EMAIL) {
+          await supabase.auth.signOut();
+          state.session = null;
+          return notify("This account is not authorized to manage this portfolio.", true);
+        }
+        location.hash = "#admin";
+        await route();
+        return notify("Signed in successfully.");
+      }
+      if (!state.session) return notify("Please sign in first.", true);
+      if (form.id === "project-form") {
+        event.preventDefault();
+        const id = data.get("id");
+        const files = Array.from(form.elements.files.files);
+        try {
+          for (const file of files) validateFile(file);
+          const record = { title: data.get("title").trim(), description: data.get("description").trim(), subject_id: data.get("subject_id"), published: data.has("published") };
+          if (id) {
+            const { error } = await supabase.from("projects").update(record).eq("id", id);
+            if (error) throw error;
+          } else {
+            const { data: created, error } = await supabase.from("projects").insert(record).select("id").single();
+            if (error) throw error;
+            record.id = created.id;
+          }
+          const projectId = id || record.id;
+          const progress = document.querySelector("#upload-progress");
+          if (files.length && progress) progress.classList.remove("hidden");
+          for (let i = 0; i < files.length; i++) {
+            await uploadFile(files[i], projectId, files[i].name, "", record.subject_id, record.published, percent => {
+              const bar = progress?.querySelector("span");
+              if (bar) bar.style.width = `${Math.round(((i + percent / 100) / files.length) * 100)}%`;
+            });
+          }
+          state.editingProject = null;
+          await refreshAdmin();
+          notify("Project saved.");
+        } catch (error) { notify(getError(error), true); }
+      }
+      if (form.id === "media-form") {
+        event.preventDefault();
+        try {
+          const file = form.elements.file.files[0];
+          validateFile(file);
+          const progress = document.querySelector("#media-progress");
+          progress.classList.remove("hidden");
+          progress.querySelector("span").style.width = "25%";
+          await uploadFile(file, data.get("project_id"), data.get("title").trim(), data.get("description").trim(), data.get("subject_id"), data.has("published"), percent => {
+            progress.querySelector("span").style.width = `${percent}%`;
+          }, form.elements.thumbnail.files[0] || null);
+          progress.querySelector("span").style.width = "100%";
+          await refreshAdmin();
+          notify("Media uploaded successfully.");
+        } catch (error) { notify(getError(error), true); }
+      }
+      if (form.id === "subject-form") {
+        event.preventDefault();
+        const name = data.get("name").trim();
+        const { error } = await supabase.from("subjects").insert({ name, slug: slug(name), description: data.get("description").trim(), sort_order: state.categories.length + 1 });
+        if (error) return notify(getError(error), true);
+        await refreshAdmin();
+        notify("Category added.");
+      }
+      if (form.id === "profile-form" || form.id === "skills-form" || form.id === "contact-form") {
+        event.preventDefault();
+        const patch = {};
+        for (const [name, value] of data.entries()) patch[name] = String(value).trim();
+        if (form.id === "skills-form") patch.skills = String(data.get("skills") || "").split(",").map(skill => skill.trim()).filter(Boolean);
+        if (form.id === "contact-form") {
+          patch.social_links = Object.fromEntries(["Facebook","GitHub","LinkedIn","Website"].filter(key => patch[key]).map(key => [key, patch[key]]));
+          for (const key of ["Facebook","GitHub","LinkedIn","Website"]) delete patch[key];
+        }
+        const { error } = await supabase.from("portfolio_profile").update(patch).eq("id", 1);
+        if (error) return notify(getError(error), true);
+        await refreshAdmin();
+        notify("Profile information saved.");
+      }
+    }
+
+    async function handleAction(button, event) {
+      const action = button.dataset.action;
+      const id = button.dataset.id;
+      if (action === "menu") { const menu = document.querySelector("#nav-links"); const isOpen = menu?.classList.toggle("open") || false; button.setAttribute("aria-expanded", String(isOpen)); return; }
+      if (action === "logout") {
+        const { error } = await supabase.auth.signOut();
+        if (error) return notify(getError(error), true);
+        state.session = null;
+        location.hash = "#home";
+        await route();
+        return notify("You have been signed out.");
+      }
+      if (action === "details") {
+        const project = state.projects.find(item => item.id === id);
+        if (!project) return;
+        const assets = state.media.filter(item => item.project_id === id && item.published);
+        const actions = [];
+        for (const item of assets) {
+          const url = await signedUrl(item.object_path, item.media_type === "document" ? item.original_name : false);
+          actions.push(`<a class="button small" href="${escapeHtml(url)}" ${item.media_type === "document" ? "download" : 'target="_blank" rel="noopener noreferrer"'}>${item.media_type === "document" ? "Download " : item.media_type === "video" ? "Watch " : "Open "}${escapeHtml(item.title)}</a>`);
+        }
+        document.querySelector("#modal-root").innerHTML = `<div class="modal-backdrop" data-action="close-modal"><article class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" aria-label="Close" data-action="close-modal">×</button>${project.preview_url ? `<img class="modal-media" src="${escapeHtml(project.preview_url)}" alt="">` : ""}<div class="modal-body"><span class="project-category">${escapeHtml(categoryName(project.subject_id))}</span><h2 id="modal-title">${escapeHtml(project.title)}</h2><p>${escapeHtml(project.description || "")}</p><div class="project-actions">${actions.join("")}</div></div></article></div>`;
+        return;
+      }
+      if (action === "open-media") {
+        const item = state.media.find(media => media.id === id);
+        if (!item) return;
+        const url = await signedUrl(item.object_path, item.media_type === "document" ? item.original_name : false);
+        if (item.media_type === "document") {
+          const link = document.createElement("a");
+          link.href = url; link.download = item.original_name || item.title; link.target = "_blank"; link.rel = "noopener noreferrer"; link.click();
+        } else {
+          document.querySelector("#modal-root").innerHTML = `<div class="modal-backdrop" data-action="close-modal"><article class="modal" role="dialog" aria-modal="true"><button class="modal-close" aria-label="Close" data-action="close-modal">×</button>${item.media_type === "video" ? `<video class="modal-media" src="${escapeHtml(url)}" controls autoplay></video>` : `<img class="modal-media" src="${escapeHtml(url)}" alt="${escapeHtml(item.title)}">`}<div class="modal-body"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description || "")}</p></div></article></div>`;
+        }
+        return;
+      }
+      if (action === "close-modal") {
+        if (button.classList.contains("modal-backdrop") && button !== event.target) return;
+        document.querySelector("#modal-root").innerHTML = "";
+        return;
+      }
+      if (!state.session) return notify("Please sign in first.", true);
+      if (action.startsWith("edit-")) {
+        const kind = action.slice(5);
+        if (kind === "project") state.editingProject = state.projects.find(item => item.id === id);
+        if (kind === "media") state.editingMedia = state.media.find(item => item.id === id);
+        if (kind === "project") dashboard();
+        if (kind === "media") {
+          const item = state.editingMedia;
+          const title = prompt("Media title", item.title);
+          if (title === null) return;
+          const description = prompt("Media description", item.description || "");
+          if (description === null) return;
+          const { error } = await supabase.from("media").update({ title: title.trim(), description: description.trim() }).eq("id", id);
+          if (error) return notify(getError(error), true);
+          await refreshAdmin(); notify("Media details updated.");
+        }
+        if (kind === "subject") {
+          const item = state.categories.find(row => row.id === id);
+          const name = prompt("Subject name", item.name);
+          if (name === null) return;
+          const description = prompt("Subject description", item.description || "");
+          if (description === null) return;
+          const { error } = await supabase.from("subjects").update({ name: name.trim(), slug: slug(name), description: description.trim() }).eq("id", id);
+          if (error) return notify(getError(error), true);
+          await refreshAdmin(); notify("Category updated.");
+        }
+        return;
+      }
+      if (action === "cancel-project-edit") { state.editingProject = null; dashboard(); return; }
+      if (action === "toggle-project" || action === "toggle-media") {
+        const table = action === "toggle-project" ? "projects" : "media";
+        const rows = table === "projects" ? state.projects : state.media;
+        const item = rows.find(row => row.id === id);
+        const { error } = await supabase.from(table).update({ published: !item.published }).eq("id", id);
+        if (error) return notify(getError(error), true);
+        await refreshAdmin(); notify(item.published ? "Content unpublished." : "Content published.");
+        return;
+      }
+      if (action === "delete-project") {
+        const projectAssets = state.media.filter(item => item.project_id === id);
+        if (!confirm("Delete this project and all its attached media? This cannot be undone.")) return;
+        if (projectAssets.length) {
+          const paths = projectAssets.flatMap(item => [item.object_path, item.thumbnail_path].filter(Boolean));
+          const { error } = await supabase.storage.from(BUCKET).remove(paths);
+          if (error) return notify(getError(error), true);
+        }
+        const { error } = await supabase.from("projects").delete().eq("id", id);
+        if (error) return notify(getError(error), true);
+        await refreshAdmin(); notify("Project deleted.");
+        return;
+      }
+      if (action === "delete-media") {
+        const item = state.media.find(row => row.id === id);
+        if (!confirm(`Delete "${item.title}" and its uploaded file?`)) return;
+        const { error: storageError } = await supabase.storage.from(BUCKET).remove([item.object_path, item.thumbnail_path].filter(Boolean));
+        if (storageError) return notify(getError(storageError), true);
+        const { error } = await supabase.from("media").delete().eq("id", id);
+        if (error) return notify(getError(error), true);
+        await refreshAdmin(); notify("Media deleted.");
+        return;
+      }
+      if (action === "delete-subject") {
+        if (!confirm("Delete this subject category? Categories with projects cannot be deleted.")) return;
+        const { error } = await supabase.from("subjects").delete().eq("id", id);
+        if (error) return notify(getError(error), true);
+        await refreshAdmin(); notify("Category deleted.");
+      }
+    }
+
+    async function route() {
+      const isAdmin = false;
+      if (!isAdmin) {
+        state.session = null;
+        try { await loadPublic(); publicPage(); }
+        catch (error) { notify(`Could not load portfolio: ${getError(error)}`, true); publicPage(); }
+        return;
+      }
+      if (!supabase) return loginPage();
+      const { data, error } = await supabase.auth.getSession();
+      if (error) return notify(getError(error), true);
+      state.session = data.session;
+      if (state.session && state.session.user?.email?.toLowerCase() !== OWNER_EMAIL) {
+        await supabase.auth.signOut();
+        state.session = null;
+        loginPage();
+        return notify("This account is not authorized to manage this portfolio.", true);
+      }
+      if (!state.session) return loginPage();
+      try { await refreshAdmin(); }
+      catch (error) { notify(`Could not load dashboard: ${getError(error)}`, true); }
+    }
+    document.addEventListener("submit", event => {
+      handleSubmit(event).catch(error => notify(getError(error), true));
+    });
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-action], [data-section], [data-filter]");
+      if (!button) return;
+      if (button.dataset.section) {
+        state.adminSection = button.dataset.section;
+        state.editingProject = null;
+        dashboard();
+      } else if (button.dataset.filter) {
+        state.filter = button.dataset.filter;
+        publicPage();
+      } else {
+        handleAction(button, event).catch(error => notify(getError(error), true));
+      }
+    });
+    window.addEventListener("hashchange", () => route().catch(error => notify(getError(error), true)));
+    if (supabase) {
+      supabase.auth.onAuthStateChange((_event, session) => {
+        state.session = session;
+        if (location.hash.startsWith("#admin")) {
+          setTimeout(() => route().catch(error => notify(getError(error), true)), 0);
+        }
+      });
+    }
+    route().catch(error => { console.error(error); notify(getError(error), true); });
+  </script>
+</body>
+</html>
